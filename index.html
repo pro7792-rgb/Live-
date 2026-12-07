@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Live Тюмень</title>
   <link rel="manifest" href="manifest.json">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,34 +19,35 @@
     /* --- ОБЩИЕ СТИЛИ И ФОН --- */
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     
-    /* Картинка города на фоне для всего body */
     body {
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(rgba(11, 9, 20, 0.7), rgba(11, 9, 20, 0.9)), 
+      background: linear-gradient(rgba(11, 9, 20, 0.75), rgba(11, 9, 20, 0.95)), 
                   url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1000&auto=format&fit=crop') no-repeat center center;
       background-size: cover;
-      min-height: 100vh;
+      /* Используем dvh для правильной высоты на iPhone */
+      height: 100vh;
+      height: 100dvh; 
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 10px 20px; /* Уменьшили отступы */
       color: #fff;
-      overflow: hidden;
+      /* Убираем фиксированный overflow hidden, чтобы при клавиатуре можно было чуть подвинуть */
+      overflow: hidden; 
     }
     
     /* --- ИНТРО ЭКРАН (ЗАСТАВКА) --- */
     #screen-intro {
       position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      /* Делаем фон заставки полупрозрачным, чтобы был виден город из body */
-      background: rgba(11, 9, 20, 0.5); 
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
+      top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh;
+      background: rgba(11, 9, 20, 0.4); 
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 9999;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
     }
     
     .intro-text-container { perspective: 1000px; }
@@ -58,224 +59,245 @@
       font-weight: 700;
       letter-spacing: 2px;
       color: #fff;
-      animation: cinematicReveal 3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      animation: cinematicReveal 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
       opacity: 0;
       transform-style: preserve-3d;
     }
 
     @keyframes cinematicReveal {
-      0% { opacity: 0; transform: translateZ(-500px) scale(1.5); filter: blur(20px); text-shadow: none; }
-      30% { opacity: 1; transform: translateZ(0) scale(1); filter: blur(0); text-shadow: 0 0 10px rgba(255, 77, 148, 0.5); }
-      50% { opacity: 1; transform: scale(1.05); text-shadow: 0 0 30px #ff4d94, 0 0 60px #ff4d94, 0 0 100px #ff4d94; }
-      80% { opacity: 1; transform: scale(1); text-shadow: 0 0 20px #ff4d94, 0 0 40px #ff4d94; }
-      100% { opacity: 0; transform: scale(1.1); filter: blur(10px); text-shadow: 0 0 50px #ff4d94; }
+      0% { opacity: 0; transform: translateZ(-800px) scale(1.4); filter: blur(30px); text-shadow: none; }
+      25% { opacity: 1; transform: translateZ(0) scale(1); filter: blur(0); text-shadow: 0 0 15px rgba(255, 77, 148, 0.4); }
+      45% { opacity: 1; transform: scale(1.02); text-shadow: 0 0 40px #ff4d94, 0 0 80px #ff4d94, 0 0 120px #ff4d94; }
+      75% { opacity: 1; transform: scale(1); text-shadow: 0 0 25px #ff4d94, 0 0 50px #ff4d94; }
+      100% { opacity: 0; transform: scale(1.1); filter: blur(15px); text-shadow: 0 0 60px #ff4d94; }
     }
 
     /* Основной контейнер */
     .app-container {
-      background: rgba(25, 20, 35, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(25, 20, 35, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 36px;
-      padding: 32px 24px;
+      padding: 24px 20px; /* Чуть уменьшили padding для компактности */
       max-width: 380px;
       width: 100%;
+      /* Ограничиваем максимальную высоту контейнера */
+      max-height: 90vh; 
+      max-height: 90dvh;
+      overflow-y: auto; /* Добавляем внутренний скролл на всякий случай */
+      -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
       text-align: center;
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       position: relative;
       opacity: 0;
-      transition: opacity 0.8s ease;
+      transform: translateY(20px) scale(0.95);
+      transition: opacity 1s cubic-bezier(0.175, 0.885, 0.32, 1.1), transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.1);
     }
 
-    .app-container.visible { opacity: 1; }
+    /* Скрываем скроллбар в контейнере, чтобы выглядело аккуратно */
+    .app-container::-webkit-scrollbar { display: none; }
+
+    .app-container.visible { 
+      opacity: 1; 
+      transform: translateY(0) scale(1);
+    }
 
     h1 {
-      font-size: 32px;
+      font-size: 28px; /* Чуть уменьшили заголовки */
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       background: linear-gradient(135deg, #fff 0%, #a497c7 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: -0.5px;
     }
-    .sub { font-size: 15px; color: #d1c8e3; margin-bottom: 28px; line-height: 1.5; font-weight: 400; }
+    .sub { font-size: 14px; color: #d1c8e3; margin-bottom: 20px; line-height: 1.4; font-weight: 400; }
     
-    /* --- КНОПКИ --- */
+    /* --- 3D КНОПКИ --- */
     .btn-3d {
-      display: block; width: 100%; padding: 18px; margin-bottom: 16px; border-radius: 20px;
-      font-size: 17px; font-weight: 700; cursor: pointer; border: none; font-family: inherit;
-      transition: all 0.1s ease; position: relative; user-select: none; text-decoration: none;
+      display: block; width: 100%; padding: 16px; margin-bottom: 14px; border-radius: 18px;
+      font-size: 16px; font-weight: 700; cursor: pointer; border: none; font-family: inherit;
+      transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1); 
+      position: relative; user-select: none; text-decoration: none;
     }
     
     .btn-primary {
       background: linear-gradient(180deg, #ff4d94 0%, #e60067 100%);
       color: #fff;
-      box-shadow: 0 6px 0 #990045, 0 10px 20px rgba(230, 0, 103, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.4);
+      box-shadow: 0 5px 0 #990045, 0 8px 15px rgba(230, 0, 103, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.4);
     }
-    .btn-primary:active { transform: translateY(6px); box-shadow: 0 0px 0 #990045, 0 4px 10px rgba(230, 0, 103, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.2); }
+    .btn-primary:active { 
+      transform: translateY(5px); 
+      box-shadow: 0 0px 0 #990045, 0 3px 8px rgba(230, 0, 103, 0.4), inset 0 2px 5px rgba(0, 0, 0, 0.2); 
+    }
 
     .btn-instagram {
       background: linear-gradient(180deg, #ff4d94 0%, #e60067 100%);
       color: #fff;
-      box-shadow: 0 6px 0 #990045, 0 10px 20px rgba(230, 0, 103, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.4);
+      box-shadow: 0 5px 0 #990045, 0 8px 15px rgba(230, 0, 103, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.4);
     }
-    .btn-instagram:active { transform: translateY(6px); box-shadow: 0 0px 0 #990045, 0 4px 10px rgba(230, 0, 103, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.2); }
+    .btn-instagram:active { 
+      transform: translateY(5px); 
+      box-shadow: 0 0px 0 #990045, 0 3px 8px rgba(230, 0, 103, 0.4), inset 0 2px 5px rgba(0, 0, 0, 0.2); 
+    }
 
     .btn-glass {
-      background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 4px 0 rgba(0,0,0,0.5), 0 8px 15px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.05); color: #fff; border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.5), 0 6px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
     }
-    .btn-glass:active { transform: translateY(4px); box-shadow: 0 0px 0 rgba(0,0,0,0.5), 0 2px 5px rgba(0,0,0,0.3), inset 0 2px 5px rgba(0,0,0,0.4); }
+    .btn-glass:active { 
+      transform: translateY(4px); 
+      box-shadow: 0 0px 0 rgba(0,0,0,0.5), 0 2px 5px rgba(0,0,0,0.3), inset 0 2px 5px rgba(0,0,0,0.4); 
+    }
 
-    /* --- ФОРМА --- */
-    .form-group { margin-bottom: 16px; text-align: left; }
-    .form-group label { display: block; font-size: 13px; color: #d1c8e3; margin-bottom: 8px; margin-left: 4px; font-weight: 600; }
+    /* --- ФОРМА (АДАПТАЦИЯ) --- */
+    .form-group { margin-bottom: 12px; text-align: left; }
+    .form-group label { display: block; font-size: 12px; color: #d1c8e3; margin-bottom: 6px; margin-left: 4px; font-weight: 600; }
     .form-group input[type="text"], .form-group input[type="number"], .form-group textarea {
-      width: 100%; padding: 16px; border-radius: 16px; background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; font-size: 16px; font-family: inherit; outline: none; 
-      transition: all 0.3s; box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+      width: 100%; padding: 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; font-size: 15px; font-family: inherit; outline: none; 
+      transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+      /* Отключаем масштабирование Safari при фокусе, если шрифт меньше 16px */
     }
-    .form-group input:focus, .form-group textarea:focus { border-color: #ff4d94; background: rgba(0, 0, 0, 0.6); box-shadow: inset 0 2px 5px rgba(0,0,0,0.3), 0 0 10px rgba(255, 77, 148, 0.3); }
-    .form-group textarea { resize: none; height: 80px; }
+    .form-group input:focus, .form-group textarea:focus { 
+      border-color: #ff4d94; background: rgba(0, 0, 0, 0.5); 
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.2), 0 0 15px rgba(255, 77, 148, 0.2); 
+    }
+    .form-group textarea { resize: none; height: 60px; }
 
     .file-upload {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px; border: 2px dashed rgba(255,255,255,0.2); border-radius: 20px;
-      cursor: pointer; transition: all 0.3s; background: rgba(0,0,0,0.2); position: relative; overflow: hidden;
+      padding: 16px; border: 2px dashed rgba(255,255,255,0.15); border-radius: 16px;
+      cursor: pointer; transition: all 0.3s ease; background: rgba(0,0,0,0.1); position: relative; overflow: hidden;
     }
-    .file-upload:active { background: rgba(0,0,0,0.4); }
+    .file-upload:active { background: rgba(0,0,0,0.3); }
     .file-upload input[type="file"] { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-    .file-upload span { font-size: 28px; margin-bottom: 8px; }
-    .file-upload p { font-size: 14px; color: #d1c8e3; margin: 0; }
-    #preview-img { display: none; width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid #ff4d94; margin-bottom: 12px; box-shadow: 0 10px 20px rgba(255,77,148,0.4); }
+    .file-upload span { font-size: 24px; margin-bottom: 4px; }
+    .file-upload p { font-size: 13px; color: #d1c8e3; margin: 0; }
+    #preview-img { display: none; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #ff4d94; margin-bottom: 8px; box-shadow: 0 5px 15px rgba(255,77,148,0.4); }
 
     /* --- ЭКРАНЫ --- */
     .screen { display: none; }
-    .screen.active { display: block; animation: slideUp 0.4s ease; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .screen.active { 
+      display: block; 
+      animation: smoothSlideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); 
+    }
+    @keyframes smoothSlideUp { 
+      from { opacity: 0; transform: translateY(15px); } 
+      to { opacity: 1; transform: translateY(0); } 
+    }
     
     /* --- КАРТОЧКА TINDER --- */
-    .swipe-container { position: relative; margin-bottom: 24px; perspective: 1000px; }
+    .swipe-container { position: relative; margin-bottom: 20px; perspective: 1000px; }
     .swipe-card {
-      background: #1a1525; border-radius: 28px; overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.1);
-      position: relative; transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease; transform-style: preserve-3d;
+      background: #1a1525; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
+      position: relative; transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.15), opacity 0.5s ease; 
+      transform-style: preserve-3d;
     }
-    .swipe-card img { width: 100%; height: 380px; object-fit: cover; object-position: top; display: block; pointer-events: none; }
-    .swipe-info { padding: 20px; text-align: left; background: linear-gradient(to top, #1a1525 0%, rgba(26,21,37,0.9) 100%); position: relative; margin-top: -30px; }
-    .swipe-info h3 { font-size: 26px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5px; }
-    .swipe-info p { font-size: 15px; color: #d1c8e3; line-height: 1.5; margin-bottom: 8px; font-weight: 500; }
+    .swipe-card img { width: 100%; height: 320px; object-fit: cover; object-position: top; display: block; pointer-events: none; }
+    .swipe-info { padding: 16px; text-align: left; background: linear-gradient(to top, #1a1525 0%, rgba(26,21,37,0.9) 100%); position: relative; margin-top: -25px; }
+    .swipe-info h3 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.5px; }
+    .swipe-info p { font-size: 14px; color: #d1c8e3; line-height: 1.4; margin-bottom: 6px; font-weight: 500; }
     
     /* Бейджи */
-    .badge { position: absolute; top: 40px; padding: 8px 16px; border-radius: 12px; font-size: 28px; font-weight: 900; text-transform: uppercase; border: 4px solid; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 10; backdrop-filter: blur(5px); }
-    .badge-like { left: 20px; color: #00e5ff; border-color: #00e5ff; transform: rotate(-15deg); box-shadow: 0 0 20px rgba(0,229,255,0.5); }
-    .badge-nope { right: 20px; color: #ff3b30; border-color: #ff3b30; transform: rotate(15deg); box-shadow: 0 0 20px rgba(255,59,48,0.5); }
+    .badge { position: absolute; top: 30px; padding: 6px 12px; border-radius: 10px; font-size: 24px; font-weight: 900; text-transform: uppercase; border: 3px solid; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 10; backdrop-filter: blur(5px); }
+    .badge-like { left: 15px; color: #00e5ff; border-color: #00e5ff; transform: rotate(-15deg); box-shadow: 0 0 15px rgba(0,229,255,0.5); }
+    .badge-nope { right: 15px; color: #ff3b30; border-color: #ff3b30; transform: rotate(15deg); box-shadow: 0 0 15px rgba(255,59,48,0.5); }
 
     /* Анимации свайпа */
     .anim-swipe-right { transform: translateX(150%) rotate(20deg) !important; opacity: 0 !important; }
     .anim-swipe-left { transform: translateX(-150%) rotate(-20deg) !important; opacity: 0 !important; }
-    .anim-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
-    @keyframes shake { 10%, 90% { transform: translate3d(-4px, 0, 0) rotate(-2deg); } 20%, 80% { transform: translate3d(6px, 0, 0) rotate(3deg); } 30%, 50%, 70% { transform: translate3d(-8px, 0, 0) rotate(-4deg); } 40%, 60% { transform: translate3d(8px, 0, 0) rotate(4deg); } }
+    .anim-shake { animation: smoothShake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    @keyframes smoothShake { 10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-1deg); } 20%, 80% { transform: translate3d(4px, 0, 0) rotate(2deg); } 30%, 50%, 70% { transform: translate3d(-6px, 0, 0) rotate(-3deg); } 40%, 60% { transform: translate3d(6px, 0, 0) rotate(3deg); } }
 
     /* --- КРУГЛЫЕ 3D КНОПКИ --- */
     .swipe-actions { display: flex; justify-content: space-evenly; align-items: center; padding: 0 10px; }
-    .action-btn { width: 72px; height: 72px; border-radius: 50%; border: none; font-size: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.1s ease; background: #151020; }
-    .action-btn:active { transform: translateY(6px); }
+    .action-btn { width: 64px; height: 64px; border-radius: 50%; border: none; font-size: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1); background: #151020; }
+    .action-btn:active { transform: translateY(5px); }
     
-    .btn-nope-3d { color: #ff3b30; box-shadow: 0 8px 0 #7a0c06, 0 15px 25px rgba(255,59,48,0.4), inset 0 2px 2px rgba(255,255,255,0.2); }
-    .btn-nope-3d:active { box-shadow: 0 0px 0 #7a0c06, 0 5px 10px rgba(255,59,48,0.4), inset 0 2px 5px rgba(0,0,0,0.4); }
-    .btn-like-3d { color: #ff4d94; box-shadow: 0 8px 0 #990045, 0 15px 25px rgba(255,77,148,0.4), inset 0 2px 2px rgba(255,255,255,0.2); }
-    .btn-like-3d:active { box-shadow: 0 0px 0 #990045, 0 5px 10px rgba(255,77,148,0.4), inset 0 2px 5px rgba(0,0,0,0.4); }
+    .btn-nope-3d { color: #ff3b30; box-shadow: 0 6px 0 #7a0c06, 0 12px 20px rgba(255,59,48,0.3), inset 0 2px 2px rgba(255,255,255,0.2); }
+    .btn-nope-3d:active { box-shadow: 0 0px 0 #7a0c06, 0 4px 8px rgba(255,59,48,0.3), inset 0 2px 5px rgba(0,0,0,0.4); }
+    .btn-like-3d { color: #ff4d94; box-shadow: 0 6px 0 #990045, 0 12px 20px rgba(255,77,148,0.3), inset 0 2px 2px rgba(255,255,255,0.2); }
+    .btn-like-3d:active { box-shadow: 0 0px 0 #990045, 0 4px 8px rgba(255,77,148,0.3), inset 0 2px 5px rgba(0,0,0,0.4); }
 
     /* Мэтч экран */
     .profile { text-align: left; }
-    .profile h2 { font-size: 28px; margin-bottom: 16px; text-align: center; font-weight: 800; background: linear-gradient(135deg, #fff 0%, #a497c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .profile p { font-size: 16px; line-height: 1.6; margin-bottom: 8px; color: #d1c8e3; text-align: center; }
-    .reject p { font-size: 17px; color: #d1c8e3; line-height: 1.6; margin-bottom: 24px; }
+    .profile h2 { font-size: 24px; margin-bottom: 12px; text-align: center; font-weight: 800; background: linear-gradient(135deg, #fff 0%, #a497c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .profile p { font-size: 15px; line-height: 1.5; margin-bottom: 8px; color: #d1c8e3; text-align: center; }
+    .reject p { font-size: 16px; color: #d1c8e3; line-height: 1.5; margin-bottom: 20px; }
     
-    .back { background: transparent; color: #d1c8e3; border: none; padding: 12px 24px; font-size: 15px; font-weight: 600; cursor: pointer; transition: color 0.2s; }
+    .back { background: transparent; color: #d1c8e3; border: none; padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; transition: color 0.3s ease; }
     .back:active { color: #fff; }
   </style>
 </head>
 <body>
   
-  <!-- ЭКРАН ИНТРО (ЗАСТАВКА) -->
   <div id="screen-intro">
     <div class="intro-text-container">
       <div class="intro-text">Live Тюмень</div>
     </div>
   </div>
 
-  <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
   <div class="app-container" id="main-app">
     
-    <!-- 1. Приветствие -->
     <div id="screen-welcome" class="screen active">
-      <p class="sub" style="margin-top: 20px; font-size: 17px; color: #fff;">Добро пожаловать в клуб знакомств в Тюмени. Найди того самого человека.</p>
+      <p class="sub" style="margin-top: 15px; font-size: 16px; color: #fff;">Добро пожаловать в клуб знакомств в Тюмени. Найди того самого человека.</p>
       <button class="btn-3d btn-primary" onclick="showScreen('screen-gender')">Начать</button>
     </div>
 
-    <!-- 2. Выбор пола -->
     <div id="screen-gender" class="screen">
       <h1>Кто вы?</h1>
       <p class="sub">Выберите ваш пол для продолжения</p>
       <button class="btn-3d btn-glass" onclick="pick('male')">👨 Мужчина</button>
       <button class="btn-3d btn-glass" onclick="pick('female')">👩 Женщина</button>
-      <div style="margin-top: 10px;">
+      <div style="margin-top: 5px;">
         <button class="back" onclick="showScreen('screen-welcome')">← Назад</button>
       </div>
     </div>
 
-    <!-- 3. Отказ -->
     <div id="screen-reject" class="screen reject">
       <h1>😔 Мест нет</h1>
       <p>Извини, регистрация для мужчин временно закрыта.</p>
       <button class="btn-3d btn-glass" onclick="showScreen('screen-gender')">← Назад</button>
     </div>
 
-    <!-- 4. Анкета -->
     <div id="screen-form" class="screen">
-      <h1>Твоя анкета</h1>
-      <p class="sub">Заполни данные, чтобы продолжить</p>
+      <h1 style="font-size: 24px; margin-bottom: 5px;">Твоя анкета</h1>
+      <p class="sub" style="margin-bottom: 15px;">Заполни данные</p>
       
       <form onsubmit="submitForm(event)">
         <div class="form-group">
-          <label>Твое фото</label>
           <div class="file-upload">
             <input type="file" id="input-photo" accept="image/*" onchange="previewImage(event)" required>
             <img id="preview-img" src="" alt="Превью">
             <span id="upload-icon">📸</span>
-            <p id="upload-text">Нажми, чтобы выбрать фото</p>
+            <p id="upload-text">Загрузить фото</p>
           </div>
         </div>
         <div class="form-group">
-          <label>Имя</label>
-          <input type="text" id="input-name" placeholder="Как тебя зовут?" required>
+          <input type="text" id="input-name" placeholder="Твое имя" required>
         </div>
         <div class="form-group">
-          <label>Возраст</label>
-          <input type="number" id="input-age" placeholder="Сколько тебе лет?" required>
+          <input type="number" id="input-age" placeholder="Возраст" required>
         </div>
         <div class="form-group">
-          <label>Пара слов о себе</label>
-          <textarea id="input-bio" placeholder="Чем увлекаешься?" required></textarea>
+          <textarea id="input-bio" placeholder="Пара слов о себе" required></textarea>
         </div>
-        <button type="submit" class="btn-3d btn-primary" style="margin-top: 10px;">Зарегистрироваться</button>
+        <button type="submit" class="btn-3d btn-primary" style="margin-top: 5px; padding: 14px;">Зарегистрироваться</button>
       </form>
-      <div style="margin-top: 10px;">
+      <div style="margin-top: 5px;">
         <button class="back" onclick="showScreen('screen-gender')">← Назад</button>
       </div>
     </div>
 
-    <!-- 5. Начать поиск -->
     <div id="screen-search-start" class="screen">
       <h1>Всё готово!</h1>
-      <p class="sub">Твоя анкета создана. Теперь давай найдем твою вторую половинку в Тюмени.</p>
+      <p class="sub">Твоя анкета создана. Давай найдем твою вторую половинку.</p>
       <button class="btn-3d btn-primary" onclick="startSearch()">Начать поиск</button>
     </div>
 
-    <!-- 6. Свайп -->
     <div id="screen-swipe" class="screen">
       <div class="swipe-container" id="swipe-container">
         <div class="badge badge-like" id="badge-like">LIKE</div>
@@ -296,14 +318,13 @@
       </div>
     </div>
 
-    <!-- 7. Мэтч -->
     <div id="screen-match" class="screen profile">
       <h2>🎉 Взаимная симпатия!</h2>
-      <p>Вы понравились друг другу.<br>Не теряй момент!</p>
+      <p>Вы понравились друг другу.</p>
       
-      <a class="btn-3d btn-instagram" href="https://www.instagram.com/tomorrowgooodday" target="_blank">Написать</a>
+      <a class="btn-3d btn-instagram" href="https://www.instagram.com/tomorrowgooodday" target="_blank" style="margin-top: 15px;">Написать</a>
       
-      <div style="text-align: center; margin-top: 16px;">
+      <div style="text-align: center; margin-top: 10px;">
         <button class="back" onclick="showScreen('screen-welcome')">← В начало</button>
       </div>
     </div>
@@ -311,19 +332,15 @@
   </div>
 
   <script>
-    // --- ЛОГИКА ИНТРО ---
     window.addEventListener('load', () => {
       setTimeout(() => {
         const intro = document.getElementById('screen-intro');
         intro.style.opacity = '0';
         intro.style.visibility = 'hidden';
-        
         document.getElementById('main-app').classList.add('visible');
-      }, 3000); 
+      }, 3500); 
     });
 
-
-    // --- ЛОГИКА ПРИЛОЖЕНИЯ ---
     let leftSwipeCount = 0;
     let isAnimating = false;
 
@@ -390,14 +407,14 @@
         setTimeout(() => {
           showScreen('screen-match');
           isAnimating = false;
-        }, 500);
+        }, 600); 
       } else {
         card.classList.add('anim-shake');
         setTimeout(() => {
           card.classList.remove('anim-shake');
           badgeNope.style.opacity = '0';
           isAnimating = false;
-        }, 400);
+        }, 500);
       }
     }
 
@@ -414,7 +431,7 @@
       setTimeout(() => {
         showScreen('screen-match');
         isAnimating = false;
-      }, 500);
+      }, 600); 
     }
 
     if ('serviceWorker' in navigator) {

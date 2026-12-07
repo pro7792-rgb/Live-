@@ -1,4 +1,4 @@
-const CACHE = 'live-tuymen-v4';
+const CACHE = 'live-tuymen-v11';
 const ASSETS = [
   './',
   './index.html',

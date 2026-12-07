@@ -1,5 +1,10 @@
-const CACHE = 'live-tuymen-v1';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE = 'live-tuymen-v3';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './IMG_5180.jpeg'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));

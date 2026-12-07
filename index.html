@@ -11,19 +11,17 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="theme-color" content="#0b0914">
   
-  <!-- Подключаем шрифт Playfair Display для заставки и Montserrat для текста -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
   <style>
     /* --- ОБЩИЕ СТИЛИ И ФОН --- */
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    
+    /* Теперь фон ночного города применяется ко всему body */
     body {
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      /* Добавляем фоновую картинку ночного города (размытую) + затемняющий градиент */
       background: linear-gradient(rgba(11, 9, 20, 0.85), rgba(11, 9, 20, 0.95)), 
                   url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1000&auto=format&fit=crop') no-repeat center center;
       background-size: cover;
@@ -36,11 +34,14 @@
       overflow: hidden;
     }
     
-    /* --- ИНТРО ЭКРАН (АНИМАЦИЯ) --- */
+    /* --- ИНТРО ЭКРАН (ЗАСТАВКА) --- */
     #screen-intro {
       position: fixed;
       top: 0; left: 0; width: 100vw; height: 100vh;
-      background: #0b0914; /* Темный фон на время интро */
+      /* Делаем фон заставки полупрозрачным, чтобы был виден город */
+      background: rgba(11, 9, 20, 0.6); 
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -57,7 +58,6 @@
       font-weight: 700;
       letter-spacing: 2px;
       color: #fff;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
       animation: cinematicReveal 3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
       opacity: 0;
       transform-style: preserve-3d;
@@ -116,12 +116,12 @@
     .btn-primary:active { transform: translateY(6px); box-shadow: 0 0px 0 #990045, 0 4px 10px rgba(230, 0, 103, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.2); }
 
     .btn-instagram {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      background: linear-gradient(180deg, #ff4d94 0%, #e60067 100%); /* Поменял на розовый градиент */
       color: #fff;
-      box-shadow: 0 6px 0 #7a0a4d, 0 10px 20px rgba(220, 39, 67, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.4);
-      display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 6px 0 #990045, 0 10px 20px rgba(230, 0, 103, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.4);
+      /* Убрал flex-выравнивание, так как иконки больше нет */
     }
-    .btn-instagram:active { transform: translateY(6px); box-shadow: 0 0px 0 #7a0a4d, 0 4px 10px rgba(220, 39, 67, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.2); }
+    .btn-instagram:active { transform: translateY(6px); box-shadow: 0 0px 0 #990045, 0 4px 10px rgba(230, 0, 103, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.2); }
 
     .btn-glass {
       background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.15);
@@ -302,9 +302,8 @@
       <h2>🎉 Взаимная симпатия!</h2>
       <p>Вы понравились друг другу.<br>Не теряй момент!</p>
       
-      <a class="btn-3d btn-instagram" href="https://www.instagram.com/tomorrowgooodday" target="_blank">
-        <i class="fa-brands fa-instagram" style="font-size: 22px;"></i> Написать
-      </a>
+      <!-- Убрана иконка Инстаграма, кнопка стала как btn-primary -->
+      <a class="btn-3d btn-instagram" href="https://www.instagram.com/tomorrowgooodday" target="_blank">Написать</a>
       
       <div style="text-align: center; margin-top: 16px;">
         <button class="back" onclick="showScreen('screen-welcome')">← В начало</button>

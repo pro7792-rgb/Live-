@@ -33,14 +33,21 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       box-shadow: 0 0 40px rgba(255,45,149,0.2);
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     h1 {
-      font-size: 28px;
-      margin-bottom: 8px;
+      font-size: 32px;
+      margin-bottom: 12px;
       color: #fff;
       text-shadow: 0 0 20px #ff2d95, 0 0 40px #ff2d95;
     }
-    .sub { font-size: 15px; opacity: 0.8; margin-bottom: 28px; }
+    .sub { font-size: 16px; opacity: 0.8; margin-bottom: 24px; line-height: 1.5; }
+    
+    /* Стили для кнопок */
     .btn {
       display: block;
       width: 100%;
@@ -53,8 +60,17 @@
       transition: transform 0.15s, box-shadow 0.15s;
       background: rgba(255,255,255,0.08);
       color: #fff;
+      border: none;
     }
     .btn:active { transform: scale(0.97); }
+    
+    .btn-start {
+      background: #ff2d95;
+      border: 1px solid #ff2d95;
+      box-shadow: 0 0 25px rgba(255,45,149,0.6);
+      margin-top: 20px;
+      font-size: 18px;
+    }
     .btn-male {
       border: 1px solid rgba(0,229,255,0.5);
       box-shadow: 0 0 12px rgba(0,229,255,0.25);
@@ -63,88 +79,273 @@
       border: 1px solid rgba(255,45,149,0.5);
       box-shadow: 0 0 12px rgba(255,45,149,0.25);
     }
-    .profile { display: none; text-align: left; }
-    .profile h2 {
-      font-size: 22px;
-      margin-bottom: 12px;
-      text-align: center;
-      color: #00e5ff;
-      text-shadow: 0 0 15px rgba(0,229,255,0.6);
+
+    /* Поля ввода (Анкета) */
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-group label { display: block; font-size: 14px; opacity: 0.8; margin-bottom: 6px; margin-left: 4px; }
+    .form-group input[type="text"], .form-group input[type="number"], .form-group textarea {
+      width: 100%; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 16px; font-family: inherit; outline: none; transition: border-color 0.2s;
     }
+    .form-group input:focus, .form-group textarea:focus { border-color: #ff2d95; }
+    .form-group textarea { resize: none; height: 80px; }
+
+    /* Стили для загрузки фото */
+    .file-upload {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; border: 2px dashed rgba(255,255,255,0.3); border-radius: 16px;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s; background: rgba(255,255,255,0.05);
+      position: relative; overflow: hidden;
+    }
+    .file-upload:hover { border-color: #ff2d95; }
+    .file-upload input[type="file"] { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .file-upload span { font-size: 24px; margin-bottom: 8px; }
+    .file-upload p { font-size: 14px; opacity: 0.8; margin: 0; }
+    #preview-img { display: none; width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid #ff2d95; margin-bottom: 10px; }
+
+    /* Экраны */
+    .screen { display: none; }
+    .screen.active { display: block; }
+    
+    .profile { text-align: left; }
+    .profile h2 { font-size: 22px; margin-bottom: 12px; text-align: center; color: #00e5ff; text-shadow: 0 0 15px rgba(0,229,255,0.6); }
     .profile p { font-size: 15px; line-height: 1.6; margin-bottom: 8px; opacity: 0.95; }
     .profile .cta {
-      display: block;
-      margin-top: 24px;
-      padding: 16px;
-      background: #ff2d95;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 16px;
-      font-weight: 700;
-      font-size: 17px;
-      text-align: center;
-      box-shadow: 0 0 25px rgba(255,45,149,0.6);
+      display: block; margin-top: 24px; padding: 16px; background: #ff2d95; color: #fff;
+      text-decoration: none; border-radius: 16px; font-weight: 700; font-size: 17px;
+      text-align: center; box-shadow: 0 0 25px rgba(255,45,149,0.6);
     }
-    .reject { display: none; }
+    .profile .cta:active { transform: scale(0.97); }
+    
     .reject p { font-size: 17px; line-height: 1.6; margin-bottom: 20px; }
     .back {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 12px 24px;
-      border-radius: 12px;
-      font-size: 15px;
-      cursor: pointer;
+      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      padding: 12px 24px; border-radius: 12px; font-size: 15px; cursor: pointer; display: inline-block;
     }
     .back:active { transform: scale(0.97); }
+
+    /* --- Стили для карточки Tinder --- */
+    .swipe-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.2);
+      animation: popIn 0.3s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .swipe-card img {
+      width: 100%; height: 350px; object-fit: cover; object-position: top; display: block;
+    }
+    .swipe-info { padding: 16px; text-align: left; }
+    .swipe-info h3 { font-size: 22px; margin-bottom: 4px; color: #fff; }
+    .swipe-info .age { font-size: 16px; color: #00e5ff; font-weight: bold; margin-bottom: 12px; display: block; }
+    .swipe-info p { font-size: 14px; opacity: 0.8; line-height: 1.4; margin-bottom: 8px; }
+    
+    .swipe-actions { display: flex; justify-content: space-around; margin-top: 10px; }
+    .action-btn {
+      width: 60px; height: 60px; border-radius: 50%; border: none; font-size: 24px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: transform 0.15s; background: #111; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .action-btn:active { transform: scale(0.85); }
+    .btn-nope { color: #ff3b30; border: 2px solid #ff3b30; background: rgba(255,59,48,0.1); }
+    .btn-like { color: #ff2d95; border: 2px solid #ff2d95; background: rgba(255,45,149,0.1); }
+
+    /* Сообщение при 3-м отклонении */
+    .joke-msg {
+      font-size: 14px; color: #ff2d95; margin-bottom: 15px; font-weight: bold; display: none;
+      animation: fadeIn 0.3s ease;
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <!-- Экран выбора -->
-    <div id="choice">
+    
+    <!-- ЭКРАН 1: Приветствие -->
+    <div id="screen-welcome" class="screen active">
       <h1>Live Тюмень</h1>
-      <p class="sub">Знакомства в Тюмени</p>
+      <p class="sub">Добро пожаловать в клуб знакомств в Тюмени. Найди того самого человека.</p>
+      <button class="btn btn-start" onclick="showScreen('screen-gender')">Начать</button>
+    </div>
+
+    <!-- ЭКРАН 2: Выбор пола -->
+    <div id="screen-gender" class="screen">
+      <h1>Кто вы?</h1>
+      <p class="sub">Выберите ваш пол для продолжения</p>
       <button class="btn btn-male" onclick="pick('male')">👨 Мужчина</button>
       <button class="btn btn-female" onclick="pick('female')">👩 Женщина</button>
+      <div style="margin-top: 16px;">
+        <button class="back" style="padding: 8px 16px; font-size: 14px;" onclick="showScreen('screen-welcome')">← Назад</button>
+      </div>
     </div>
 
-    <!-- Экран отказа -->
-    <div id="reject" class="reject">
+    <!-- ЭКРАН 3: Отказ (для мужчин) -->
+    <div id="screen-reject" class="screen reject">
       <h1>😔 Мест нет</h1>
       <p>Извини, регистрация для мужчин временно закрыта.</p>
-      <button class="back" onclick="reset()">← Назад</button>
+      <button class="back" onclick="showScreen('screen-gender')">← Назад</button>
     </div>
 
-    <!-- Экран анкеты -->
-    <div id="profile" class="profile">
-      <h2>😎 Моя анкета</h2>
-      <p>👋 Привет! Это эксклюзивное приложение знакомств.</p>
-      <p>• Люблю кофе, прогулки и хорошие шутки</p>
-      <p>• Умею слушать (иногда)</p>
-      <p>• Готов к знакомству</p>
-      <!-- Замените ссылку на свой Telegram -->
-      <a class="cta" href="https://t.me/your_username" target="_blank">💬 Написать мне</a>
-      <button class="back" style="margin-top:12px;" onclick="reset()">← Назад</button>
+    <!-- ЭКРАН 4: Анкета (для женщин) -->
+    <div id="screen-form" class="screen">
+      <h1>Твоя анкета</h1>
+      <p class="sub">Заполни данные, чтобы продолжить</p>
+      
+      <form onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label>Твое фото</label>
+          <div class="file-upload">
+            <input type="file" id="input-photo" accept="image/*" onchange="previewImage(event)" required>
+            <img id="preview-img" src="" alt="Превью">
+            <span id="upload-icon">📸</span>
+            <p id="upload-text">Нажми, чтобы выбрать фото</p>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Имя</label>
+          <input type="text" id="input-name" placeholder="Как тебя зовут?" required>
+        </div>
+        <div class="form-group">
+          <label>Возраст</label>
+          <input type="number" id="input-age" placeholder="Сколько тебе лет?" required>
+        </div>
+        <div class="form-group">
+          <label>Пара слов о себе</label>
+          <textarea id="input-bio" placeholder="Чем увлекаешься?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-start">Зарегистрироваться</button>
+      </form>
+
+      <div style="margin-top: 16px;">
+        <button class="back" style="padding: 8px 16px; font-size: 14px;" onclick="showScreen('screen-gender')">← Назад</button>
+      </div>
     </div>
+
+    <!-- ЭКРАН 5: Начать поиск -->
+    <div id="screen-search-start" class="screen">
+      <h1>Всё готово!</h1>
+      <p class="sub">Твоя анкета создана. Теперь давай найдем твою вторую половинку в Тюмени.</p>
+      <button class="btn btn-start" onclick="startSearch()">Начать поиск</button>
+    </div>
+
+    <!-- ЭКРАН 6: Карточка (Свайп) -->
+    <div id="screen-swipe" class="screen">
+      <p class="joke-msg" id="joke-msg">Ну ладно, попробуй еще раз 😏</p>
+      
+      <div class="swipe-card" id="target-card">
+        <!-- ВАШЕ ФОТО ИЗ РЕПОЗИТОРИЯ -->
+        <img id="target-img" src="IMG_5180.jpeg" alt="Константин">
+        <div class="swipe-info">
+          <h3 id="target-name">Константин</h3>
+          <span class="age" id="target-age">27 лет</span>
+          <p id="target-bio">Люблю спорт, ношу красное и всегда в очках. Ищу ту самую для прогулок по Тюмени.</p>
+        </div>
+      </div>
+
+      <div class="swipe-actions">
+        <button class="action-btn btn-nope" onclick="swipeLeft()">✖</button>
+        <button class="action-btn btn-like" onclick="swipeRight()">❤️</button>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 7: Взаимный лайк / Успех -->
+    <div id="screen-match" class="screen profile">
+      <h2>🎉 Взаимная симпатия!</h2>
+      <p>Вы понравились друг другу. Не теряй момент, напиши мне прямо сейчас!</p>
+      <!-- НЕ ЗАБУДЬТЕ ЗАМЕНИТЬ ССЫЛКУ НА СВОЙ TELEGRAM -->
+      <a class="cta" href="https://t.me/your_username" target="_blank">💬 Написать мне</a>
+      <div style="text-align: center; margin-top: 12px;">
+        <button class="back" onclick="showScreen('screen-welcome')">← В начало</button>
+      </div>
+    </div>
+
   </div>
 
   <script>
+    // Сброс кэша при обновлении
+    const CACHE = 'live-tuymen-v3';
+
+    let leftSwipeCount = 0; // Счетчик отклонений
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+    }
+
     function pick(gender) {
-      document.getElementById('choice').style.display = 'none';
-      document.getElementById('profile').style.display = 'none';
-      document.getElementById('reject').style.display = 'none';
       if (gender === 'male') {
-        document.getElementById('reject').style.display = 'block';
+        showScreen('screen-reject');
       } else {
-        document.getElementById('profile').style.display = 'block';
+        showScreen('screen-form'); 
       }
     }
-    function reset() {
-      document.getElementById('choice').style.display = 'block';
-      document.getElementById('profile').style.display = 'none';
-      document.getElementById('reject').style.display = 'none';
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.getElementById('preview-img');
+          img.src = e.target.result;
+          img.style.display = 'block';
+          document.getElementById('upload-icon').style.display = 'none';
+          document.getElementById('upload-text').style.display = 'none';
+        }
+        reader.readAsDataURL(file);
+      }
     }
+
+    function submitForm(event) {
+      event.preventDefault(); 
+      showScreen('screen-search-start'); 
+    }
+
+    function startSearch() {
+      leftSwipeCount = 0;
+      document.getElementById('joke-msg').style.display = 'none';
+      document.getElementById('target-card').style.display = 'block';
+      document.querySelector('.swipe-actions').style.display = 'flex';
+      showScreen('screen-swipe');
+    }
+
+    function swipeLeft() {
+      leftSwipeCount++;
+      
+      if (leftSwipeCount >= 3) {
+        document.getElementById('joke-msg').style.display = 'block';
+        leftSwipeCount = 0; 
+      } else {
+        const card = document.getElementById('target-card');
+        card.style.transform = 'translateX(-20px) rotate(-5deg)';
+        card.style.opacity = '0.5';
+        
+        setTimeout(() => {
+          card.style.transform = 'none';
+          card.style.opacity = '1';
+        }, 300);
+      }
+    }
+
+    function swipeRight() {
+      const card = document.getElementById('target-card');
+      card.style.transform = 'translateX(100px) rotate(10deg)';
+      card.style.opacity = '0';
+      
+      setTimeout(() => {
+        card.style.display = 'none';
+        document.querySelector('.swipe-actions').style.display = 'none';
+        showScreen('screen-match');
+        
+        card.style.transform = 'none';
+        card.style.opacity = '1';
+      }, 400);
+    }
+
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js');
     }

@@ -19,10 +19,10 @@
     /* --- ОБЩИЕ СТИЛИ И ФОН --- */
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     
-    /* Теперь фон ночного города применяется ко всему body */
+    /* Картинка города на фоне для всего body */
     body {
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(rgba(11, 9, 20, 0.85), rgba(11, 9, 20, 0.95)), 
+      background: linear-gradient(rgba(11, 9, 20, 0.7), rgba(11, 9, 20, 0.9)), 
                   url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1000&auto=format&fit=crop') no-repeat center center;
       background-size: cover;
       min-height: 100vh;
@@ -38,10 +38,10 @@
     #screen-intro {
       position: fixed;
       top: 0; left: 0; width: 100vw; height: 100vh;
-      /* Делаем фон заставки полупрозрачным, чтобы был виден город */
-      background: rgba(11, 9, 20, 0.6); 
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      /* Делаем фон заставки полупрозрачным, чтобы был виден город из body */
+      background: rgba(11, 9, 20, 0.5); 
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -73,8 +73,8 @@
 
     /* Основной контейнер */
     .app-container {
-      background: rgba(25, 20, 35, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(25, 20, 35, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 36px;
       padding: 32px 24px;
       max-width: 380px;
@@ -116,10 +116,9 @@
     .btn-primary:active { transform: translateY(6px); box-shadow: 0 0px 0 #990045, 0 4px 10px rgba(230, 0, 103, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.2); }
 
     .btn-instagram {
-      background: linear-gradient(180deg, #ff4d94 0%, #e60067 100%); /* Поменял на розовый градиент */
+      background: linear-gradient(180deg, #ff4d94 0%, #e60067 100%);
       color: #fff;
       box-shadow: 0 6px 0 #990045, 0 10px 20px rgba(230, 0, 103, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.4);
-      /* Убрал flex-выравнивание, так как иконки больше нет */
     }
     .btn-instagram:active { transform: translateY(6px); box-shadow: 0 0px 0 #990045, 0 4px 10px rgba(230, 0, 103, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.2); }
 
@@ -302,7 +301,6 @@
       <h2>🎉 Взаимная симпатия!</h2>
       <p>Вы понравились друг другу.<br>Не теряй момент!</p>
       
-      <!-- Убрана иконка Инстаграма, кнопка стала как btn-primary -->
       <a class="btn-3d btn-instagram" href="https://www.instagram.com/tomorrowgooodday" target="_blank">Написать</a>
       
       <div style="text-align: center; margin-top: 16px;">

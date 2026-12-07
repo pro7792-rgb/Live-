@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -47,7 +47,6 @@
     }
     .sub { font-size: 16px; opacity: 0.8; margin-bottom: 24px; line-height: 1.5; }
     
-    /* Стили для кнопок */
     .btn {
       display: block;
       width: 100%;
@@ -80,7 +79,6 @@
       box-shadow: 0 0 12px rgba(255,45,149,0.25);
     }
 
-    /* Поля ввода (Анкета) */
     .form-group { margin-bottom: 16px; text-align: left; }
     .form-group label { display: block; font-size: 14px; opacity: 0.8; margin-bottom: 6px; margin-left: 4px; }
     .form-group input[type="text"], .form-group input[type="number"], .form-group textarea {
@@ -90,7 +88,6 @@
     .form-group input:focus, .form-group textarea:focus { border-color: #ff2d95; }
     .form-group textarea { resize: none; height: 80px; }
 
-    /* Стили для загрузки фото */
     .file-upload {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 20px; border: 2px dashed rgba(255,255,255,0.3); border-radius: 16px;
@@ -103,7 +100,6 @@
     .file-upload p { font-size: 14px; opacity: 0.8; margin: 0; }
     #preview-img { display: none; width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid #ff2d95; margin-bottom: 10px; }
 
-    /* Экраны */
     .screen { display: none; }
     .screen.active { display: block; }
     
@@ -124,7 +120,6 @@
     }
     .back:active { transform: scale(0.97); }
 
-    /* --- Стили для карточки Tinder --- */
     .swipe-card {
       background: rgba(255,255,255,0.1);
       border-radius: 20px;
@@ -155,25 +150,17 @@
     .action-btn:active { transform: scale(0.85); }
     .btn-nope { color: #ff3b30; border: 2px solid #ff3b30; background: rgba(255,59,48,0.1); }
     .btn-like { color: #ff2d95; border: 2px solid #ff2d95; background: rgba(255,45,149,0.1); }
-
-    /* Сообщение при 3-м отклонении */
-    .joke-msg {
-      font-size: 14px; color: #ff2d95; margin-bottom: 15px; font-weight: bold; display: none;
-      animation: fadeIn 0.3s ease;
-    }
   </style>
 </head>
 <body>
   <div class="card">
     
-    <!-- ЭКРАН 1: Приветствие -->
     <div id="screen-welcome" class="screen active">
       <h1>Live Тюмень</h1>
       <p class="sub">Добро пожаловать в клуб знакомств в Тюмени. Найди того самого человека.</p>
       <button class="btn btn-start" onclick="showScreen('screen-gender')">Начать</button>
     </div>
 
-    <!-- ЭКРАН 2: Выбор пола -->
     <div id="screen-gender" class="screen">
       <h1>Кто вы?</h1>
       <p class="sub">Выберите ваш пол для продолжения</p>
@@ -184,14 +171,12 @@
       </div>
     </div>
 
-    <!-- ЭКРАН 3: Отказ (для мужчин) -->
     <div id="screen-reject" class="screen reject">
       <h1>😔 Мест нет</h1>
       <p>Извини, регистрация для мужчин временно закрыта.</p>
       <button class="back" onclick="showScreen('screen-gender')">← Назад</button>
     </div>
 
-    <!-- ЭКРАН 4: Анкета (для женщин) -->
     <div id="screen-form" class="screen">
       <h1>Твоя анкета</h1>
       <p class="sub">Заполни данные, чтобы продолжить</p>
@@ -226,19 +211,14 @@
       </div>
     </div>
 
-    <!-- ЭКРАН 5: Начать поиск -->
     <div id="screen-search-start" class="screen">
       <h1>Всё готово!</h1>
       <p class="sub">Твоя анкета создана. Теперь давай найдем твою вторую половинку в Тюмени.</p>
       <button class="btn btn-start" onclick="startSearch()">Начать поиск</button>
     </div>
 
-    <!-- ЭКРАН 6: Карточка (Свайп) -->
     <div id="screen-swipe" class="screen">
-      <p class="joke-msg" id="joke-msg">Ну ладно, попробуй еще раз 😏</p>
-      
       <div class="swipe-card" id="target-card">
-        <!-- ВАШЕ ФОТО ИЗ РЕПОЗИТОРИЯ -->
         <img id="target-img" src="IMG_5180.jpeg" alt="Константин">
         <div class="swipe-info">
           <h3 id="target-name">Константин</h3>
@@ -253,7 +233,6 @@
       </div>
     </div>
 
-    <!-- ЭКРАН 7: Взаимный лайк / Успех -->
     <div id="screen-match" class="screen profile">
       <h2>🎉 Взаимная симпатия!</h2>
       <p>Вы понравились друг другу. Не теряй момент, напиши мне прямо сейчас!</p>
@@ -267,10 +246,7 @@
   </div>
 
   <script>
-    // Сброс кэша при обновлении
-    const CACHE = 'live-tuymen-v3';
-
-    let leftSwipeCount = 0; // Счетчик отклонений
+    let leftSwipeCount = 0;
 
     function showScreen(screenId) {
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
@@ -307,7 +283,6 @@
 
     function startSearch() {
       leftSwipeCount = 0;
-      document.getElementById('joke-msg').style.display = 'none';
       document.getElementById('target-card').style.display = 'block';
       document.querySelector('.swipe-actions').style.display = 'flex';
       showScreen('screen-swipe');
@@ -317,9 +292,11 @@
       leftSwipeCount++;
       
       if (leftSwipeCount >= 3) {
-        document.getElementById('joke-msg').style.display = 'block';
+        // На 3-й раз показываем экран мэтча
+        showScreen('screen-match');
         leftSwipeCount = 0; 
       } else {
+        // 1 и 2 раз - просто анимация
         const card = document.getElementById('target-card');
         card.style.transform = 'translateX(-20px) rotate(-5deg)';
         card.style.opacity = '0.5';

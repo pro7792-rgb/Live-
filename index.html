@@ -24,44 +24,61 @@
       background: linear-gradient(rgba(11, 9, 20, 0.75), rgba(11, 9, 20, 0.95)), 
                   url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1000&auto=format&fit=crop') no-repeat center center;
       background-size: cover;
-      /* Используем dvh для правильной высоты на iPhone */
       height: 100vh;
       height: 100dvh; 
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 20px; /* Уменьшили отступы */
+      padding: 10px 20px;
       color: #fff;
-      /* Убираем фиксированный overflow hidden, чтобы при клавиатуре можно было чуть подвинуть */
       overflow: hidden; 
+      position: relative;
     }
-    
-    /* --- ИНТРО ЭКРАН (ЗАСТАВКА) --- */
-    #screen-intro {
+
+    /* --- КОНТЕЙНЕР ДЛЯ ПУЗЫРЬКОВ --- */
+    #bubbles-container {
       position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh;
-      background: rgba(11, 9, 20, 0.4); 
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none; 
+      z-index: 1; 
+      overflow: hidden;
+    }
+
+    .heart-bubble {
+      position: absolute;
+      bottom: -50px; 
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 9999;
+      font-size: 24px;
+      opacity: 0; 
+      filter: drop-shadow(0 0 10px rgba(255, 77, 148, 0.4)) blur(1px);
+      animation: floatUp linear forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.35; }
+      80% { opacity: 0.35; }
+      100% { transform: translateY(-110vh) translateX(var(--drift, 20px)) scale(1.2) rotate(var(--rotate, 45deg)); opacity: 0; }
+    }
+
+    /* --- ИНТРО ЭКРАН --- */
+    #screen-intro {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh;
+      background: rgba(11, 9, 20, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; z-index: 9999;
       transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
     }
     
     .intro-text-container { perspective: 1000px; }
 
     .intro-text {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 52px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: #fff;
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 52px; font-weight: 700;
+      letter-spacing: 2px; color: #fff;
       animation: cinematicReveal 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-      opacity: 0;
-      transform-style: preserve-3d;
+      opacity: 0; transform-style: preserve-3d;
     }
 
     @keyframes cinematicReveal {
@@ -72,105 +89,48 @@
       100% { opacity: 0; transform: scale(1.1); filter: blur(15px); text-shadow: 0 0 60px #ff4d94; }
     }
 
-    /* Основной контейнер */
+    /* --- ОСНОВНОЙ КОНТЕЙНЕР --- */
     .app-container {
       background: rgba(25, 20, 35, 0.4);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 36px;
-      padding: 24px 20px; /* Чуть уменьшили padding для компактности */
+      padding: 24px 20px;
       max-width: 380px;
       width: 100%;
-      /* Ограничиваем максимальную высоту контейнера */
-      max-height: 90vh; 
-      max-height: 90dvh;
-      overflow-y: auto; /* Добавляем внутренний скролл на всякий случай */
-      -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
+      max-height: 90vh; max-height: 90dvh;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
       text-align: center;
-      backdrop-filter: blur(30px);
-      -webkit-backdrop-filter: blur(30px);
+      backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       position: relative;
+      z-index: 10; 
       opacity: 0;
       transform: translateY(20px) scale(0.95);
       transition: opacity 1s cubic-bezier(0.175, 0.885, 0.32, 1.1), transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.1);
     }
 
-    /* Скрываем скроллбар в контейнере, чтобы выглядело аккуратно */
     .app-container::-webkit-scrollbar { display: none; }
+    .app-container.visible { opacity: 1; transform: translateY(0) scale(1); }
 
-    .app-container.visible { 
-      opacity: 1; 
-      transform: translateY(0) scale(1);
-    }
-
-    h1 {
-      font-size: 28px; /* Чуть уменьшили заголовки */
-      font-weight: 800;
-      margin-bottom: 10px;
-      background: linear-gradient(135deg, #fff 0%, #a497c7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.5px;
-    }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; background: linear-gradient(135deg, #fff 0%, #a497c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
     .sub { font-size: 14px; color: #d1c8e3; margin-bottom: 20px; line-height: 1.4; font-weight: 400; }
     
     /* --- 3D КНОПКИ --- */
-    .btn-3d {
-      display: block; width: 100%; padding: 16px; margin-bottom: 14px; border-radius: 18px;
-      font-size: 16px; font-weight: 700; cursor: pointer; border: none; font-family: inherit;
-      transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1); 
-      position: relative; user-select: none; text-decoration: none;
-    }
-    
-    .btn-primary {
-      background: linear-gradient(180deg, #ff4d94 0%, #e60067 100%);
-      color: #fff;
-      box-shadow: 0 5px 0 #990045, 0 8px 15px rgba(230, 0, 103, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.4);
-    }
-    .btn-primary:active { 
-      transform: translateY(5px); 
-      box-shadow: 0 0px 0 #990045, 0 3px 8px rgba(230, 0, 103, 0.4), inset 0 2px 5px rgba(0, 0, 0, 0.2); 
-    }
+    .btn-3d { display: block; width: 100%; padding: 16px; margin-bottom: 14px; border-radius: 18px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; font-family: inherit; transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1); position: relative; user-select: none; text-decoration: none; }
+    .btn-primary { background: linear-gradient(180deg, #ff4d94 0%, #e60067 100%); color: #fff; box-shadow: 0 5px 0 #990045, 0 8px 15px rgba(230, 0, 103, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.4); }
+    .btn-primary:active { transform: translateY(5px); box-shadow: 0 0px 0 #990045, 0 3px 8px rgba(230, 0, 103, 0.4), inset 0 2px 5px rgba(0, 0, 0, 0.2); }
+    .btn-instagram { background: linear-gradient(180deg, #ff4d94 0%, #e60067 100%); color: #fff; box-shadow: 0 5px 0 #990045, 0 8px 15px rgba(230, 0, 103, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.4); }
+    .btn-instagram:active { transform: translateY(5px); box-shadow: 0 0px 0 #990045, 0 3px 8px rgba(230, 0, 103, 0.4), inset 0 2px 5px rgba(0, 0, 0, 0.2); }
+    .btn-glass { background: rgba(255, 255, 255, 0.05); color: #fff; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 0 rgba(0,0,0,0.5), 0 6px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1); }
+    .btn-glass:active { transform: translateY(4px); box-shadow: 0 0px 0 rgba(0,0,0,0.5), 0 2px 5px rgba(0,0,0,0.3), inset 0 2px 5px rgba(0,0,0,0.4); }
 
-    .btn-instagram {
-      background: linear-gradient(180deg, #ff4d94 0%, #e60067 100%);
-      color: #fff;
-      box-shadow: 0 5px 0 #990045, 0 8px 15px rgba(230, 0, 103, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.4);
-    }
-    .btn-instagram:active { 
-      transform: translateY(5px); 
-      box-shadow: 0 0px 0 #990045, 0 3px 8px rgba(230, 0, 103, 0.4), inset 0 2px 5px rgba(0, 0, 0, 0.2); 
-    }
-
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.05); color: #fff; border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 4px 0 rgba(0,0,0,0.5), 0 6px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
-    }
-    .btn-glass:active { 
-      transform: translateY(4px); 
-      box-shadow: 0 0px 0 rgba(0,0,0,0.5), 0 2px 5px rgba(0,0,0,0.3), inset 0 2px 5px rgba(0,0,0,0.4); 
-    }
-
-    /* --- ФОРМА (АДАПТАЦИЯ) --- */
+    /* --- ФОРМА --- */
     .form-group { margin-bottom: 12px; text-align: left; }
     .form-group label { display: block; font-size: 12px; color: #d1c8e3; margin-bottom: 6px; margin-left: 4px; font-weight: 600; }
-    .form-group input[type="text"], .form-group input[type="number"], .form-group textarea {
-      width: 100%; padding: 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; font-size: 15px; font-family: inherit; outline: none; 
-      transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
-      /* Отключаем масштабирование Safari при фокусе, если шрифт меньше 16px */
-    }
-    .form-group input:focus, .form-group textarea:focus { 
-      border-color: #ff4d94; background: rgba(0, 0, 0, 0.5); 
-      box-shadow: inset 0 2px 5px rgba(0,0,0,0.2), 0 0 15px rgba(255, 77, 148, 0.2); 
-    }
+    .form-group input[type="text"], .form-group input[type="number"], .form-group textarea { width: 100%; padding: 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; font-size: 15px; font-family: inherit; outline: none; transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: inset 0 2px 5px rgba(0,0,0,0.2); }
+    .form-group input:focus, .form-group textarea:focus { border-color: #ff4d94; background: rgba(0, 0, 0, 0.5); box-shadow: inset 0 2px 5px rgba(0,0,0,0.2), 0 0 15px rgba(255, 77, 148, 0.2); }
     .form-group textarea { resize: none; height: 60px; }
-
-    .file-upload {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 16px; border: 2px dashed rgba(255,255,255,0.15); border-radius: 16px;
-      cursor: pointer; transition: all 0.3s ease; background: rgba(0,0,0,0.1); position: relative; overflow: hidden;
-    }
+    .file-upload { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; border: 2px dashed rgba(255,255,255,0.15); border-radius: 16px; cursor: pointer; transition: all 0.3s ease; background: rgba(0,0,0,0.1); position: relative; overflow: hidden; }
     .file-upload:active { background: rgba(0,0,0,0.3); }
     .file-upload input[type="file"] { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
     .file-upload span { font-size: 24px; margin-bottom: 4px; }
@@ -179,24 +139,17 @@
 
     /* --- ЭКРАНЫ --- */
     .screen { display: none; }
-    .screen.active { 
-      display: block; 
-      animation: smoothSlideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); 
-    }
-    @keyframes smoothSlideUp { 
-      from { opacity: 0; transform: translateY(15px); } 
-      to { opacity: 1; transform: translateY(0); } 
-    }
+    .screen.active { display: block; animation: smoothSlideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @keyframes smoothSlideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
     
     /* --- КАРТОЧКА TINDER --- */
     .swipe-container { position: relative; margin-bottom: 20px; perspective: 1000px; }
     .swipe-card {
       background: #1a1525; border-radius: 24px; overflow: hidden;
       box-shadow: 0 15px 30px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
-      position: relative; transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.15), opacity 0.5s ease; 
-      transform-style: preserve-3d;
+      position: relative; transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.15), opacity 0.5s ease; transform-style: preserve-3d;
     }
-    .swipe-card img { width: 100%; height: 320px; object-fit: cover; object-position: top; display: block; pointer-events: none; }
+    .swipe-card img { width: 100%; height: 320px; object-fit: cover; object-position: top; display: block; cursor: pointer; }
     .swipe-info { padding: 16px; text-align: left; background: linear-gradient(to top, #1a1525 0%, rgba(26,21,37,0.9) 100%); position: relative; margin-top: -25px; }
     .swipe-info h3 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.5px; }
     .swipe-info p { font-size: 14px; color: #d1c8e3; line-height: 1.4; margin-bottom: 6px; font-weight: 500; }
@@ -210,13 +163,12 @@
     .anim-swipe-right { transform: translateX(150%) rotate(20deg) !important; opacity: 0 !important; }
     .anim-swipe-left { transform: translateX(-150%) rotate(-20deg) !important; opacity: 0 !important; }
     .anim-shake { animation: smoothShake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
-    @keyframes smoothShake { 10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-1deg); } 20%, 80% { transform: translate3d(4px, 0, 0) rotate(2deg); } 30%, 50%, 70% { transform: translate3d(-6px, 0, 0) rotate(-3deg); } 40%, 60% { transform: translate3d(6px, 0, 0) rotate(3deg); } }
+    @keyframes smoothShake { 10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-1deg); } 20%, 80% { transform: translate3d(4px, 0, 0) rotate(2deg); } 30%, 50%, 70% { transform: translate3d(-6px, 0, 0) rotate(-3deg); } 40%, 60% { transform: translate3d(8px, 0, 0) rotate(4deg); } }
 
     /* --- КРУГЛЫЕ 3D КНОПКИ --- */
     .swipe-actions { display: flex; justify-content: space-evenly; align-items: center; padding: 0 10px; }
     .action-btn { width: 64px; height: 64px; border-radius: 50%; border: none; font-size: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1); background: #151020; }
     .action-btn:active { transform: translateY(5px); }
-    
     .btn-nope-3d { color: #ff3b30; box-shadow: 0 6px 0 #7a0c06, 0 12px 20px rgba(255,59,48,0.3), inset 0 2px 2px rgba(255,255,255,0.2); }
     .btn-nope-3d:active { box-shadow: 0 0px 0 #7a0c06, 0 4px 8px rgba(255,59,48,0.3), inset 0 2px 5px rgba(0,0,0,0.4); }
     .btn-like-3d { color: #ff4d94; box-shadow: 0 6px 0 #990045, 0 12px 20px rgba(255,77,148,0.3), inset 0 2px 2px rgba(255,255,255,0.2); }
@@ -227,26 +179,46 @@
     .profile h2 { font-size: 24px; margin-bottom: 12px; text-align: center; font-weight: 800; background: linear-gradient(135deg, #fff 0%, #a497c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .profile p { font-size: 15px; line-height: 1.5; margin-bottom: 8px; color: #d1c8e3; text-align: center; }
     .reject p { font-size: 16px; color: #d1c8e3; line-height: 1.5; margin-bottom: 20px; }
-    
     .back { background: transparent; color: #d1c8e3; border: none; padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; transition: color 0.3s ease; }
     .back:active { color: #fff; }
+
+    /* --- ПОЛНОЭКРАННЫЙ ПРОСМОТР ФОТО --- */
+    .fullscreen-photo {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh;
+      background: rgba(0, 0, 0, 0.95); z-index: 10000; display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; 
+    }
+    .fullscreen-photo.active { opacity: 1; visibility: visible; }
+    .fullscreen-photo img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1); }
+    .fullscreen-photo.active img { transform: scale(1); }
+    .close-photo { position: absolute; top: 40px; right: 20px; background: rgba(255,255,255,0.2); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; }
   </style>
 </head>
 <body>
   
+  <div id="bubbles-container"></div>
+
   <div id="screen-intro">
     <div class="intro-text-container">
       <div class="intro-text">Live Тюмень</div>
     </div>
   </div>
 
+  <div class="fullscreen-photo" id="fullscreen-view" onclick="closePhoto(event)">
+    <button class="close-photo" onclick="closePhoto(event)">✖</button>
+    <img src="IMG_5180.jpeg" alt="Константин" onclick="event.stopPropagation()">
+  </div>
+
   <div class="app-container" id="main-app">
     
+    <!-- 1. Приветствие -->
     <div id="screen-welcome" class="screen active">
       <p class="sub" style="margin-top: 15px; font-size: 16px; color: #fff;">Добро пожаловать в клуб знакомств в Тюмени. Найди того самого человека.</p>
-      <button class="btn-3d btn-primary" onclick="showScreen('screen-gender')">Начать</button>
+      <button class="btn-3d btn-primary" onclick="startApp()">Начать</button>
     </div>
 
+    <!-- 2. Выбор пола -->
     <div id="screen-gender" class="screen">
       <h1>Кто вы?</h1>
       <p class="sub">Выберите ваш пол для продолжения</p>
@@ -257,12 +229,14 @@
       </div>
     </div>
 
+    <!-- 3. Отказ -->
     <div id="screen-reject" class="screen reject">
       <h1>😔 Мест нет</h1>
       <p>Извини, регистрация для мужчин временно закрыта.</p>
       <button class="btn-3d btn-glass" onclick="showScreen('screen-gender')">← Назад</button>
     </div>
 
+    <!-- 4. Анкета -->
     <div id="screen-form" class="screen">
       <h1 style="font-size: 24px; margin-bottom: 5px;">Твоя анкета</h1>
       <p class="sub" style="margin-bottom: 15px;">Заполни данные</p>
@@ -292,19 +266,21 @@
       </div>
     </div>
 
+    <!-- 5. Начать поиск (сюда перекидывает, если данные уже есть) -->
     <div id="screen-search-start" class="screen">
       <h1>Всё готово!</h1>
-      <p class="sub">Твоя анкета создана. Давай найдем твою вторую половинку.</p>
+      <p class="sub" id="greeting-text">Твоя анкета создана. Давай найдем твою вторую половинку.</p>
       <button class="btn-3d btn-primary" onclick="startSearch()">Начать поиск</button>
     </div>
 
+    <!-- 6. Свайп -->
     <div id="screen-swipe" class="screen">
       <div class="swipe-container" id="swipe-container">
         <div class="badge badge-like" id="badge-like">LIKE</div>
         <div class="badge badge-nope" id="badge-nope">NOPE</div>
 
         <div class="swipe-card" id="target-card">
-          <img src="IMG_5180.jpeg" alt="Константин">
+          <img src="IMG_5180.jpeg" alt="Константин" onclick="openPhoto()">
           <div class="swipe-info">
             <h3>Константин, 27</h3>
             <p>Чужих детей не бывает 🤰</p>
@@ -318,6 +294,7 @@
       </div>
     </div>
 
+    <!-- 7. Мэтч -->
     <div id="screen-match" class="screen profile">
       <h2>🎉 Взаимная симпатия!</h2>
       <p>Вы понравились друг другу.</p>
@@ -332,6 +309,7 @@
   </div>
 
   <script>
+    // --- ЛОГИКА ИНТРО ---
     window.addEventListener('load', () => {
       setTimeout(() => {
         const intro = document.getElementById('screen-intro');
@@ -341,8 +319,67 @@
       }, 3500); 
     });
 
+
+    // --- ГЕНЕРАТОР СЕРДЕЧЕК-ПУЗЫРЬКОВ ---
+    const bubblesContainer = document.getElementById('bubbles-container');
+    
+    function createBubble() {
+      const bubble = document.createElement('div');
+      bubble.classList.add('heart-bubble');
+      
+      const hearts = ['🤍', '💖', '💗', '❤️', '💓', '💞'];
+      bubble.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      
+      const size = Math.random() * 20 + 16;
+      bubble.style.fontSize = `${size}px`;
+      
+      bubble.style.left = `${Math.random() * 100}vw`;
+      
+      const duration = Math.random() * 7 + 5;
+      bubble.style.animationDuration = `${duration}s`;
+      
+      const drift = (Math.random() - 0.5) * 200; 
+      bubble.style.setProperty('--drift', `${drift}px`);
+      
+      const rotate = (Math.random() - 0.5) * 90;
+      bubble.style.setProperty('--rotate', `${rotate}deg`);
+      
+      bubblesContainer.appendChild(bubble);
+      
+      setTimeout(() => {
+        bubble.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(createBubble, 400);
+
+    for(let i=0; i<5; i++) {
+        setTimeout(createBubble, i * 200);
+    }
+
+
+    // --- ЛОГИКА ПРИЛОЖЕНИЯ И СОХРАНЕНИЕ ДАННЫХ ---
     let leftSwipeCount = 0;
     let isAnimating = false;
+
+    // Проверяем, есть ли сохраненные данные при загрузке
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedProfile = localStorage.getItem('userProfile');
+      if (savedProfile) {
+        // Если данные есть, при нажатии на "Начать" сразу летим на поиск
+        document.querySelector('#screen-welcome button').setAttribute('onclick', 'startSearch()');
+      }
+    });
+
+    // Функция для кнопки "Начать" на первом экране
+    function startApp() {
+      const savedProfile = localStorage.getItem('userProfile');
+      if (savedProfile) {
+        startSearch(); // Если профиль уже есть -> на поиск
+      } else {
+        showScreen('screen-gender'); // Если нет -> на выбор пола
+      }
+    }
 
     function showScreen(screenId) {
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
@@ -369,8 +406,23 @@
       }
     }
 
+    // СОХРАНЕНИЕ ДАННЫХ
     function submitForm(event) {
       event.preventDefault(); 
+      
+      const profile = {
+        name: document.getElementById('input-name').value,
+        age: document.getElementById('input-age').value,
+        bio: document.getElementById('input-bio').value,
+        photo: document.getElementById('preview-img').src // Сохраняем картинку в base64
+      };
+      
+      // Записываем в память браузера
+      localStorage.setItem('userProfile', JSON.stringify(profile));
+      
+      // Меняем приветствие
+      document.getElementById('greeting-text').innerText = `${profile.name}, твоя анкета сохранена. Начинаем поиск!`;
+      
       showScreen('screen-search-start'); 
     }
 
@@ -432,6 +484,16 @@
         showScreen('screen-match');
         isAnimating = false;
       }, 600); 
+    }
+
+    function openPhoto() {
+      document.getElementById('fullscreen-view').classList.add('active');
+    }
+
+    function closePhoto(event) {
+      if (event.target.id === 'fullscreen-view' || event.target.classList.contains('close-photo')) {
+        document.getElementById('fullscreen-view').classList.remove('active');
+      }
     }
 
     if ('serviceWorker' in navigator) {
